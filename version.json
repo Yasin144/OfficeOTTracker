@@ -1,0 +1,6 @@
+{
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apkUrl": "https://github.com/Yasin144/OfficeOTTracker/releases/latest/download/OfficeOTTracker.apk",
+  "releaseNotes": "Permanent GitHub OTA auto-update enabled (Yasin144/OfficeOTTracker). Includes Back confirmation, local JSON backup/restore, status bar fix, Dec 2026 calendar & OT tracker."
+}
