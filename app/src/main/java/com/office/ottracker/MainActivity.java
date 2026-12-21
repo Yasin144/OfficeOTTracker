@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
     private void showWhatsNewIfUpdated() {
         android.content.SharedPreferences sp = getSharedPreferences("office_ot_meta", MODE_PRIVATE);
         int seenVer = sp.getInt("seen_whats_new_ver", 0);
-        int curVer = 5;
+        int curVer = 6;
         if (seenVer < curVer) {
             sp.edit().putInt("seen_whats_new_ver", curVer).apply();
             showWhatsNewDialog(this);
@@ -114,12 +114,11 @@ public class MainActivity extends AppCompatActivity {
 
     public static void showWhatsNewDialog(android.content.Context ctx) {
         new android.app.AlertDialog.Builder(ctx)
-                .setTitle("What's New in v1.4")
-                .setMessage("• Permanent GitHub OTA Auto-Update: Built-in update URL is now permanently configured (Yasin144/OfficeOTTracker). Future updates download & install automatically on launch!\n\n"
-                        + "• Back Button Confirmation (v1.3): Switching back from Calendar/Monthly/Settings returns to Today; pressing Back on Today asks before exiting.\n\n"
-                        + "• Full Local Auto-Save & Backup (v1.3): Every punch, edit, and setting auto-saves locally to SQLite + JSON backup. Export/Restore backup anytime in Settings.\n\n"
-                        + "• Status Bar Fix (v1.2): Clean Android 15+ edge-to-edge padding so clock & icons never mix with headings.\n\n"
-                        + "• Calendar Grid + Dec 1–21 Pre-Loaded (v1.1): Color-coded monthly OT grid with Dec 2026 hours + 2nd/4th Saturday bonus (+₹833.33/day).")
+                .setTitle("What's New in v1.5")
+                .setMessage("• Smart Sunday Calendar Display: On Sundays, if worked hours are less than 08:30, the calendar shows total worked hours (blue). Once you cross 08:30, it switches to show OT timing (green)!\n\n"
+                        + "• Permanent GitHub OTA Auto-Update (v1.4): Automatically checks Yasin144/OfficeOTTracker on launch.\n\n"
+                        + "• Back Button Confirmation (v1.3): Returns to Today tab or asks before exiting.\n\n"
+                        + "• Full Local Auto-Save & Backup (v1.3): Auto-saves locally to SQLite + JSON backup.")
                 .setPositiveButton("Got It", null)
                 .show();
     }

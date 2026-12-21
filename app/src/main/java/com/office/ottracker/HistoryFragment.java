@@ -199,8 +199,15 @@ public class HistoryFragment extends Fragment {
                         sumOtPay += dr.otPay;
                         sumBonus += dr.holidayBonusPay;
 
-                        String otTxt = String.format(Locale.US, "%02d:%02d", dr.otMinutes / 60, dr.otMinutes % 60);
-                        tvSub.setText(otTxt);
+                        String subTxt;
+                        int stdShiftMins = settings.getStandardShiftMinutes();
+                        boolean showWorkedOnSun = isSun && dr.workedMinutes < stdShiftMins;
+                        if (showWorkedOnSun) {
+                            subTxt = String.format(Locale.US, "%02d:%02d", dr.workedMinutes / 60, dr.workedMinutes % 60);
+                        } else {
+                            subTxt = String.format(Locale.US, "%02d:%02d", dr.otMinutes / 60, dr.otMinutes % 60);
+                        }
+                        tvSub.setText(subTxt);
 
                         if (isToday) {
                             cell.setBackgroundResource(R.drawable.bg_cal_today);
@@ -210,6 +217,14 @@ public class HistoryFragment extends Fragment {
                             cell.setBackgroundResource(R.drawable.bg_cal_holiday);
                             tvDay.setTextColor(Color.parseColor("#E9D5FF"));
                             tvSub.setTextColor(Color.parseColor("#C084FC"));
+                        } else if (isSun && dr.workedMinutes >= stdShiftMins && dr.otMinutes > 0) {
+                            cell.setBackgroundResource(R.drawable.bg_cal_ot);
+                            tvDay.setTextColor(Color.parseColor("#FCA5A5"));
+                            tvSub.setTextColor(Color.parseColor("#34D399"));
+                        } else if (isSun && dr.workedMinutes < stdShiftMins) {
+                            cell.setBackgroundResource(R.drawable.bg_cal_present);
+                            tvDay.setTextColor(Color.parseColor("#FCA5A5"));
+                            tvSub.setTextColor(Color.parseColor("#60A5FA"));
                         } else if (dr.otMinutes > 0) {
                             cell.setBackgroundResource(R.drawable.bg_cal_ot);
                             tvDay.setTextColor(isSun ? Color.parseColor("#FCA5A5") : Color.WHITE);
