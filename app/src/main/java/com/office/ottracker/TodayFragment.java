@@ -235,20 +235,44 @@ public class TodayFragment extends Fragment {
         tvLiveTimer.setText(OTCalculator.formatDurationTimer(totalSec));
 
         OTCalculator.DayResult dr = OTCalculator.calculateDay(todayRecord, settings, now);
-        if (dr.isPaidHoliday) {
-            tvLiveOtBadge.setText("Sat Bonus: " + OTCalculator.formatMoney(dr.holidayBonusPay)
-                    + "  +  OT: " + OTCalculator.formatMoney(dr.otPay));
+        boolean isLive = !todayRecord.isCheckedOut();
+        boolean isOtRunning = isLive && dr.otSeconds > 0;
+
+        if (isOtRunning) {
+            tvStatusLabel.setText("OT ACTIVE • LIVE EARNING");
+            tvStatusLabel.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_amber));
+            tvLiveOtBadge.setBackgroundResource(R.drawable.bg_pill_green);
+            tvLiveOtBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_green));
+            String otTimer = OTCalculator.formatDurationTimer(dr.otSeconds);
+            if (dr.isPaidHoliday) {
+                tvLiveOtBadge.setText("SAT BONUS + OT " + otTimer + "  •  +" + OTCalculator.formatMoneyLive(dr.liveOtPay));
+            } else {
+                tvLiveOtBadge.setText("LIVE OT " + otTimer + "  •  +" + OTCalculator.formatMoneyLive(dr.liveOtPay));
+            }
         } else {
-            tvLiveOtBadge.setText("OT: " + OTCalculator.formatDuration(dr.otMinutes)
-                    + "  •  " + OTCalculator.formatMoney(dr.otPay));
+            if (isLive) {
+                tvStatusLabel.setText("ON DUTY • TIMER RUNNING");
+                tvStatusLabel.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_green));
+            }
+            tvLiveOtBadge.setBackgroundResource(R.drawable.bg_pill_amber);
+            tvLiveOtBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_amber));
+            if (dr.isPaidHoliday) {
+                tvLiveOtBadge.setText("Sat Bonus: " + OTCalculator.formatMoney(dr.holidayBonusPay)
+                        + "  +  OT: " + OTCalculator.formatMoney(dr.otPay));
+            } else {
+                tvLiveOtBadge.setText("OT: " + OTCalculator.formatDuration(dr.otMinutes)
+                        + "  •  " + OTCalculator.formatMoney(dr.otPay));
+            }
         }
 
         tvInTime.setText(OTCalculator.formatTime(todayRecord.checkInMillis));
         tvOutTime.setText(todayRecord.isCheckedOut() ? OTCalculator.formatTime(todayRecord.checkOutMillis) : "Active");
         tvTotalHrs.setText(OTCalculator.formatDuration(dr.workedMinutes));
         tvRegHrs.setText(OTCalculator.formatDuration(dr.regularMinutes));
-        tvOtHrs.setText(OTCalculator.formatDuration(dr.otMinutes));
-        tvOtPay.setText(OTCalculator.formatMoney(dr.holidayBonusPay + dr.otPay));
+        tvOtHrs.setText(isOtRunning ? OTCalculator.formatDurationTimer(dr.otSeconds) : OTCalculator.formatDuration(dr.otMinutes));
+        tvOtPay.setText(isOtRunning
+                ? OTCalculator.formatMoneyLive(dr.holidayBonusPay + dr.liveOtPay)
+                : OTCalculator.formatMoney(dr.holidayBonusPay + dr.otPay));
     }
 
     private void updateMonthQuickCard() {

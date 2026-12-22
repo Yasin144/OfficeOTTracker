@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
+  "versionCode": 7,
+  "versionName": "1.6",
   "apkUrl": "https://github.com/Yasin144/OfficeOTTracker/releases/latest/download/OfficeOTTracker.apk",
-  "releaseNotes": "Smart Sunday calendar display: shows worked hours if under 08:30, and OT timing once over 08:30."
+  "releaseNotes": "Live OT money ticker: when OT starts, your OT timer (HH:MM:SS) and earnings tick up live every second."
 }

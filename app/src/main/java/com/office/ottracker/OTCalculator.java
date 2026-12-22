@@ -20,7 +20,9 @@ public class OTCalculator {
         public long workedMinutes;
         public long regularMinutes;
         public long otMinutes;
+        public long otSeconds;
         public double otPay;
+        public double liveOtPay; // Exact per-second OT earnings for live ticker
         public double holidayBonusPay; // Extra full day salary (₹833.33) when working on a 2nd/4th Saturday
         public double daySalary;
         public boolean isPaidHoliday;
@@ -103,6 +105,10 @@ public class OTCalculator {
 
     public static String formatMoney(double amount) {
         return "₹" + MONEY_FMT.format(amount);
+    }
+
+    public static String formatMoneyLive(double amount) {
+        return String.format(Locale.US, "₹%.4f", amount);
     }
 
     public static Calendar parseDate(String dateKey) {
@@ -199,6 +205,25 @@ public class OTCalculator {
         }
 
         res.otPay = (res.otMinutes / 60.0) * settings.getHourlyOtRate();
+
+        // Exact per-second OT calculation for smooth live ticking money counter
+        long workedSeconds = workedMs / 1000L;
+        long stdShiftSecs = settings.getStandardShiftMinutes() * 60L;
+        if (res.isPaidHoliday) {
+            res.otSeconds = Math.max(0L, workedSeconds - stdShiftSecs);
+        } else if (settings.getOtMode() == 1) {
+            Calendar endCal = Calendar.getInstance();
+            endCal.setTimeInMillis(endMillis);
+            long endSecOfDay = endCal.get(Calendar.HOUR_OF_DAY) * 3600L
+                    + endCal.get(Calendar.MINUTE) * 60L
+                    + endCal.get(Calendar.SECOND);
+            long shiftEndSec = settings.getShiftEndMin() * 60L;
+            long afterShiftSec = Math.max(0L, endSecOfDay - shiftEndSec);
+            res.otSeconds = Math.min(workedSeconds, afterShiftSec);
+        } else {
+            res.otSeconds = Math.max(0L, workedSeconds - stdShiftSecs);
+        }
+        res.liveOtPay = (res.otSeconds / 3600.0) * settings.getHourlyOtRate();
         return res;
     }
 
