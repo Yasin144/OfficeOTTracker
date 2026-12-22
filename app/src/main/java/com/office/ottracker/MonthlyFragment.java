@@ -129,15 +129,14 @@ public class MonthlyFragment extends Fragment {
         tvOtPay.setText(OTCalculator.formatMoney(totalOtPay));
 
         tvFormula.setText(String.format(Locale.US,
-                "Rate: %s / %d paid days = %s / day\nShift: %s–%s (%.1f hrs)  •  OT Rate: %s / hr (×%.1f)",
+                "Rate: %s / %d paid days = %s / day\nShift: %s–%s (%.1f hrs)  •  OT Rate: ₹%.3f / hr",
                 OTCalculator.formatMoney(settings.getMonthlySalary()),
                 settings.getTotalPaidDays(),
                 OTCalculator.formatMoney(perDay),
                 settings.getShiftStartFormatted(),
                 settings.getShiftEndFormatted(),
                 settings.getShiftHours(),
-                OTCalculator.formatMoney(settings.getHourlyOtRate()),
-                settings.getOtMultiplier()));
+                settings.getHourlyOtRate()));
 
         // All months list
         containerAllMonths.removeAllViews();

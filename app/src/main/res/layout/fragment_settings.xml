@@ -157,17 +157,36 @@
 
                 <LinearLayout
                     android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
-                    <TextView style="@style/StatLabel" android:text="OT Multiplier" />
+                    <TextView style="@style/StatLabel" android:text="OT Rate / Hr (₹)" />
                     <EditText
-                        android:id="@+id/et_ot_multiplier"
+                        android:id="@+id/et_fixed_ot_rate"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:layout_marginTop="4dp"
                         android:backgroundTint="@color/accent_blue"
+                        android:hint="104.125"
                         android:inputType="numberDecimal"
                         android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_muted"
                         android:textSize="16sp" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical">
+                <TextView style="@style/StatLabel" android:text="OT Multiplier (used if OT Rate = 0)" />
+                <EditText
+                    android:id="@+id/et_ot_multiplier"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="@color/accent_blue"
+                    android:inputType="numberDecimal"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <TextView

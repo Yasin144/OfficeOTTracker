@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
+  "versionCode": 8,
+  "versionName": "1.7",
   "apkUrl": "https://github.com/Yasin144/OfficeOTTracker/releases/latest/download/OfficeOTTracker.apk",
-  "releaseNotes": "Live OT money ticker: when OT starts, your OT timer (HH:MM:SS) and earnings tick up live every second."
+  "releaseNotes": "Day salary stays ₹833.33/day and OT hourly rate is now ₹104.125/hr (editable in Settings). Live per-second OT money ticker updates at ₹104.125/hr."
 }

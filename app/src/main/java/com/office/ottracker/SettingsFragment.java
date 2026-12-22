@@ -31,7 +31,7 @@ public class SettingsFragment extends Fragment {
     private SettingsManager settings;
 
     private TextView tvPreview, tvBackupStatus;
-    private EditText etSalary, etWorkingDays, etPaidHolidays, etShiftHours, etOtMultiplier, etOtaUrl;
+    private EditText etSalary, etWorkingDays, etPaidHolidays, etShiftHours, etFixedOtRate, etOtMultiplier, etOtaUrl;
     private MaterialButton btnStart, btnEnd, btnSave, btnCheckUpdate, btnSaveBackup, btnRestoreBackup, btnWhatsNew;
     private RadioGroup rgOtMode;
     private RadioButton rbOtTotal, rbOtAfterEnd;
@@ -106,6 +106,7 @@ public class SettingsFragment extends Fragment {
         etWorkingDays = view.findViewById(R.id.et_working_days);
         etPaidHolidays = view.findViewById(R.id.et_paid_holidays);
         etShiftHours = view.findViewById(R.id.et_shift_hours);
+        etFixedOtRate = view.findViewById(R.id.et_fixed_ot_rate);
         etOtMultiplier = view.findViewById(R.id.et_ot_multiplier);
         btnStart = view.findViewById(R.id.btn_pick_start);
         btnEnd = view.findViewById(R.id.btn_pick_end);
@@ -169,6 +170,7 @@ public class SettingsFragment extends Fragment {
         btnStart.setText(OTCalculator.formatMinutesOfDay(startMin));
         btnEnd.setText(OTCalculator.formatMinutesOfDay(endMin));
         etShiftHours.setText(String.format(Locale.US, "%.2f", settings.getShiftHours()));
+        etFixedOtRate.setText(String.format(Locale.US, "%.3f", settings.getFixedOtRate()));
         etOtMultiplier.setText(String.format(Locale.US, "%.2f", settings.getOtMultiplier()));
         if (settings.getOtMode() == 1) {
             rbOtAfterEnd.setChecked(true);
@@ -193,6 +195,8 @@ public class SettingsFragment extends Fragment {
             int workDays = Integer.parseInt(etWorkingDays.getText().toString().trim());
             int paidHol = Integer.parseInt(etPaidHolidays.getText().toString().trim());
             double shiftHrs = Double.parseDouble(etShiftHours.getText().toString().trim());
+            String fixedStr = etFixedOtRate.getText().toString().trim();
+            double fixedOtRate = fixedStr.isEmpty() ? 0.0 : Double.parseDouble(fixedStr);
             double otMult = Double.parseDouble(etOtMultiplier.getText().toString().trim());
 
             settings.setMonthlySalary(salary);
@@ -201,6 +205,7 @@ public class SettingsFragment extends Fragment {
             settings.setShiftStartMin(startMin);
             settings.setShiftEndMin(endMin);
             settings.setShiftHours(shiftHrs);
+            settings.setFixedOtRate(fixedOtRate);
             settings.setOtMultiplier(otMult);
             settings.setOtMode(rbOtAfterEnd.isChecked() ? 1 : 0);
             settings.setRequireBiometric(swBiometric.isChecked());
@@ -218,9 +223,9 @@ public class SettingsFragment extends Fragment {
 
     private void updatePreview() {
         tvPreview.setText(String.format(Locale.US,
-                "Per Day Salary: %s / day\nOT Rate / Hour: %s / hr\nTotal Paid Days: %d (%d work + %d Sat)",
+                "Per Day Salary: %s / day\nOT Rate / Hour: ₹%.3f / hr\nTotal Paid Days: %d (%d work + %d Sat)",
                 OTCalculator.formatMoney(settings.getPerDaySalary()),
-                OTCalculator.formatMoney(settings.getHourlyOtRate()),
+                settings.getHourlyOtRate(),
                 settings.getTotalPaidDays(),
                 settings.getWorkingDays(),
                 settings.getPaidHolidays()));

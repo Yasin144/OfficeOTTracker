@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
     private void showWhatsNewIfUpdated() {
         android.content.SharedPreferences sp = getSharedPreferences("office_ot_meta", MODE_PRIVATE);
         int seenVer = sp.getInt("seen_whats_new_ver", 0);
-        int curVer = 7;
+        int curVer = 8;
         if (seenVer < curVer) {
             sp.edit().putInt("seen_whats_new_ver", curVer).apply();
             showWhatsNewDialog(this);
@@ -114,11 +114,11 @@ public class MainActivity extends AppCompatActivity {
 
     public static void showWhatsNewDialog(android.content.Context ctx) {
         new android.app.AlertDialog.Builder(ctx)
-                .setTitle("What's New in v1.6")
-                .setMessage("• Live OT Money Ticker: As soon as OT starts, watch your OT timer (HH:MM:SS) and OT earnings tick up live every single second (₹0.0000 precision)!\n\n"
+                .setTitle("What's New in v1.7")
+                .setMessage("• Fixed OT Rate ₹104.125/hr: Day salary stays ₹833.33/day, and when OT starts it calculates at ₹104.125 per hour (editable anytime in Settings)!\n\n"
+                        + "• Live OT Money Ticker (v1.6): Watch your OT timer (HH:MM:SS) and OT earnings tick up live every single second.\n\n"
                         + "• Smart Sunday Calendar Display (v1.5): Shows worked hours under 08:30 (blue), and OT timing once over 08:30 (green).\n\n"
-                        + "• Permanent GitHub OTA Auto-Update (v1.4): Automatically checks Yasin144/OfficeOTTracker on launch.\n\n"
-                        + "• Back Button Confirmation & Full Local Backup (v1.3): Auto-saves locally to SQLite + JSON backup.")
+                        + "• Permanent GitHub OTA Auto-Update (v1.4) + Local Backup (v1.3).")
                 .setPositiveButton("Got It", null)
                 .show();
     }

@@ -182,14 +182,13 @@ public class TodayFragment extends Fragment {
                 settings.getShiftStartFormatted(), settings.getShiftEndFormatted(), settings.getShiftHours()));
 
         tvRateSummary.setText(String.format(Locale.US,
-                "Salary: %s / %d days (%d work + %d Sat)\nPer Day Salary: %s / day\nOT Hourly Rate: %s / hr (×%.1f)",
+                "Salary: %s / %d days (%d work + %d Sat)\nPer Day Salary: %s / day\nOT Hourly Rate: ₹%.3f / hr",
                 OTCalculator.formatMoney(settings.getMonthlySalary()),
                 settings.getTotalPaidDays(),
                 settings.getWorkingDays(),
                 settings.getPaidHolidays(),
                 OTCalculator.formatMoney(settings.getPerDaySalary()),
-                OTCalculator.formatMoney(settings.getHourlyOtRate()),
-                settings.getOtMultiplier()));
+                settings.getHourlyOtRate()));
 
         todayRecord = db.getByDate(todayKey);
 

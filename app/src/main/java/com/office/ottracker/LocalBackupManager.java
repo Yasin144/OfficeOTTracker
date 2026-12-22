@@ -31,6 +31,7 @@ public class LocalBackupManager {
         s.put("shiftEndMin", settings.getShiftEndMin());
         s.put("shiftHours", settings.getShiftHours());
         s.put("otMultiplier", settings.getOtMultiplier());
+        s.put("fixedOtRate", settings.getFixedOtRate());
         s.put("otMode", settings.getOtMode());
         s.put("requireBiometric", settings.isRequireBiometric());
         s.put("otaUrl", settings.getOtaUrl());
@@ -105,6 +106,7 @@ public class LocalBackupManager {
             settings.setShiftEndMin(s.optInt("shiftEndMin", settings.getShiftEndMin()));
             settings.setShiftHours(s.optDouble("shiftHours", settings.getShiftHours()));
             settings.setOtMultiplier(s.optDouble("otMultiplier", settings.getOtMultiplier()));
+            settings.setFixedOtRate(s.optDouble("fixedOtRate", settings.getFixedOtRate()));
             settings.setOtMode(s.optInt("otMode", settings.getOtMode()));
             settings.setRequireBiometric(s.optBoolean("requireBiometric", settings.isRequireBiometric()));
             settings.setOtaUrl(s.optString("otaUrl", settings.getOtaUrl()));

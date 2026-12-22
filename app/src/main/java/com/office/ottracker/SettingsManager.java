@@ -13,6 +13,7 @@ public class SettingsManager {
     private static final String KEY_SHIFT_END_MIN = "shift_end_min";
     private static final String KEY_SHIFT_HOURS = "shift_hours";
     private static final String KEY_OT_MULTIPLIER = "ot_multiplier";
+    private static final String KEY_FIXED_OT_RATE = "fixed_ot_rate";
     private static final String KEY_OT_MODE = "ot_mode"; // 0 = total > shiftHours, 1 = after shift end
     private static final String KEY_REQUIRE_BIOMETRIC = "require_biometric";
     private static final String KEY_OTA_URL = "ota_update_url";
@@ -89,6 +90,14 @@ public class SettingsManager {
         prefs.edit().putLong(KEY_OT_MULTIPLIER, Double.doubleToRawLongBits(Math.max(0.5, Math.min(4.0, mult)))).apply();
     }
 
+    public double getFixedOtRate() {
+        return Double.longBitsToDouble(prefs.getLong(KEY_FIXED_OT_RATE, Double.doubleToRawLongBits(104.125)));
+    }
+
+    public void setFixedOtRate(double rate) {
+        prefs.edit().putLong(KEY_FIXED_OT_RATE, Double.doubleToRawLongBits(Math.max(0.0, rate))).apply();
+    }
+
     public int getOtMode() {
         return prefs.getInt(KEY_OT_MODE, 0);
     }
@@ -143,9 +152,12 @@ public class SettingsManager {
     }
 
     /**
-     * OT hourly rate = Base hourly rate * OT multiplier
+     * OT hourly rate: uses fixed OT rate (default ₹104.125/hr) when > 0,
+     * otherwise falls back to Base hourly rate * OT multiplier.
      */
     public double getHourlyOtRate() {
+        double fixed = getFixedOtRate();
+        if (fixed > 0.0) return fixed;
         return getBaseHourlyRate() * getOtMultiplier();
     }
 
