@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9",
   "apkUrl": "https://github.com/Yasin144/OfficeOTTracker/releases/latest/download/OfficeOTTracker.apk",
-  "releaseNotes": "Dec 25 (Christmas) & custom Paid Holiday toggle with live OT preview. Worked holidays highlight in Gold ★ (Extra Day +₹833.33 + OT @ ₹104.125/hr)."
+  "releaseNotes": "Fixed OTA auto-updater: multi-hop GitHub redirect support, cache-busting, Install Unknown Apps permission prompt, and Browser fallback button."
 }
