@@ -109,9 +109,9 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:paddingBottom="8dp"
-                    android:text="Green: OT  •  Blue: Present  •  Purple: 2nd/4th Sat  •  Red: Sun"
+                    android:text="Green: OT  •  Gold ★: Holiday+Day+OT  •  Blue: Present  •  Purple: Hol"
                     android:textColor="@color/text_secondary"
-                    android:textSize="10.5sp" />
+                    android:textSize="9.8sp" />
 
                 <!-- Day-of-week header -->
                 <LinearLayout

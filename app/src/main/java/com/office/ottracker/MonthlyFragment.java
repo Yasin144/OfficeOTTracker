@@ -99,12 +99,12 @@ public class MonthlyFragment extends Fragment {
 
         for (AttendanceRecord r : records) {
             if (r.isCheckedIn()) {
-                if (OTCalculator.isPaidSaturday(r.date)) {
+                OTCalculator.DayResult dr = OTCalculator.calculateDay(r, settings, now);
+                if (dr.isPaidHoliday) {
                     workedHolidays++;
                 } else {
                     workedDays++;
                 }
-                OTCalculator.DayResult dr = OTCalculator.calculateDay(r, settings, now);
                 totalMin += dr.workedMinutes;
                 totalOtMin += dr.otMinutes;
                 totalOtPay += dr.otPay;
@@ -118,11 +118,11 @@ public class MonthlyFragment extends Fragment {
 
         tvGrandTotal.setText(OTCalculator.formatMoney(grandTotal));
         tvPayoutBreakdown.setText("Salary: " + OTCalculator.formatMoney(settings.getMonthlySalary())
-                + "  +  Sat Bonus: " + OTCalculator.formatMoney(totalHolidayBonus)
+                + "  +  Holiday Bonus: " + OTCalculator.formatMoney(totalHolidayBonus)
                 + "  +  OT: " + OTCalculator.formatMoney(totalOtPay));
 
         tvDaysWorked.setText(workedDays + " / " + settings.getWorkingDays());
-        tvPaidHolidays.setText(workedHolidays + " / " + paidHolidays + " worked");
+        tvPaidHolidays.setText(workedHolidays + " worked");
         tvTotalHrs.setText(OTCalculator.formatDuration(totalMin));
         tvOtHrs.setText(OTCalculator.formatDuration(totalOtMin));
         tvHolidayBonus.setText(OTCalculator.formatMoney(totalHolidayBonus));

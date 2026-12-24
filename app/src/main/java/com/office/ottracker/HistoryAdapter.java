@@ -57,9 +57,9 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.VH> {
             h.tvOtPay.setText("₹0.00");
         } else {
             if (dr.isPaidHoliday) {
-                h.tvBadge.setText(dr.otMinutes > 0 ? "Sat +Bonus +OT" : "Sat +Bonus");
-                h.tvBadge.setBackgroundResource(R.drawable.bg_pill_purple);
-                h.tvBadge.setTextColor(ContextCompat.getColor(h.itemView.getContext(), R.color.accent_purple));
+                h.tvBadge.setText(dr.otMinutes > 0 ? "Holiday +Day +OT" : "Holiday +Day");
+                h.tvBadge.setBackgroundResource(R.drawable.bg_pill_amber);
+                h.tvBadge.setTextColor(ContextCompat.getColor(h.itemView.getContext(), R.color.accent_amber));
             } else if (dr.otMinutes > 0) {
                 h.tvBadge.setText("+ OT");
                 h.tvBadge.setBackgroundResource(R.drawable.bg_pill_amber);

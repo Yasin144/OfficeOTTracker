@@ -111,11 +111,11 @@ public class HistoryFragment extends Fragment {
 
         buildCalendarGrid(mk, map);
 
-        // Auto-include 2nd and 4th Saturdays in day-wise list even if not worked yet
-        String[] paidSats = OTCalculator.getPaidSaturdaysInMonth(mk);
-        for (String satDate : paidSats) {
-            if (!map.containsKey(satDate)) {
-                map.put(satDate, new AttendanceRecord(satDate, 0L, 0L, AttendanceRecord.STATUS_HOLIDAY, ""));
+        // Auto-include 2nd/4th Saturdays & Dec 25 Christmas in day-wise list even if not worked yet
+        String[] autoHolidays = OTCalculator.getAutoHolidaysInMonth(mk);
+        for (String hDate : autoHolidays) {
+            if (!map.containsKey(hDate)) {
+                map.put(hDate, new AttendanceRecord(hDate, 0L, 0L, AttendanceRecord.STATUS_HOLIDAY, ""));
             }
         }
 
@@ -178,6 +178,8 @@ public class HistoryFragment extends Fragment {
                     final AttendanceRecord rec = recordMap.get(dateKey);
                     boolean isSun = (col == 0);
                     boolean isPaidSat = OTCalculator.isPaidSaturday(dateKey);
+                    boolean isFixedHol = OTCalculator.getFixedHolidayLabel(dateKey) != null;
+                    boolean isHoliday = isPaidSat || isFixedHol || (rec != null && AttendanceRecord.STATUS_HOLIDAY.equals(rec.status));
                     boolean isToday = dateKey.equals(todayKey);
 
                     TextView tvDay = new TextView(requireContext());
@@ -202,21 +204,24 @@ public class HistoryFragment extends Fragment {
                         String subTxt;
                         int stdShiftMins = settings.getStandardShiftMinutes();
                         boolean showWorkedOnSun = isSun && dr.workedMinutes < stdShiftMins;
-                        if (showWorkedOnSun) {
+                        if (isHoliday) {
+                            subTxt = "★" + String.format(Locale.US, "%02d:%02d", dr.otMinutes / 60, dr.otMinutes % 60);
+                        } else if (showWorkedOnSun) {
                             subTxt = String.format(Locale.US, "%02d:%02d", dr.workedMinutes / 60, dr.workedMinutes % 60);
                         } else {
                             subTxt = String.format(Locale.US, "%02d:%02d", dr.otMinutes / 60, dr.otMinutes % 60);
                         }
                         tvSub.setText(subTxt);
 
-                        if (isToday) {
+                        if (isHoliday) {
+                            // Gold/Amber highlight for Holiday Worked (Extra Day +₹833.33 + OT)
+                            cell.setBackgroundResource(R.drawable.bg_cal_holiday_ot);
+                            tvDay.setTextColor(Color.parseColor("#FDE68A"));
+                            tvSub.setTextColor(Color.parseColor("#FBBF24"));
+                        } else if (isToday) {
                             cell.setBackgroundResource(R.drawable.bg_cal_today);
                             tvDay.setTextColor(Color.WHITE);
                             tvSub.setTextColor(Color.parseColor("#6EE7B7"));
-                        } else if (isPaidSat) {
-                            cell.setBackgroundResource(R.drawable.bg_cal_holiday);
-                            tvDay.setTextColor(Color.parseColor("#E9D5FF"));
-                            tvSub.setTextColor(Color.parseColor("#C084FC"));
                         } else if (isSun && dr.workedMinutes >= stdShiftMins && dr.otMinutes > 0) {
                             cell.setBackgroundResource(R.drawable.bg_cal_ot);
                             tvDay.setTextColor(Color.parseColor("#FCA5A5"));
@@ -234,10 +239,10 @@ public class HistoryFragment extends Fragment {
                             tvDay.setTextColor(isSun ? Color.parseColor("#FCA5A5") : Color.WHITE);
                             tvSub.setTextColor(Color.parseColor("#60A5FA"));
                         }
-                    } else if (isPaidSat) {
+                    } else if (isHoliday) {
                         cell.setBackgroundResource(R.drawable.bg_cal_holiday);
                         tvDay.setTextColor(Color.parseColor("#D8B4FE"));
-                        tvSub.setText("SAT");
+                        tvSub.setText(isPaidSat ? "SAT" : "HOL");
                         tvSub.setTextColor(Color.parseColor("#A855F7"));
                     } else {
                         cell.setBackgroundResource(R.drawable.bg_cal_empty);
@@ -265,7 +270,7 @@ public class HistoryFragment extends Fragment {
         }
 
         tvCalMonthTotal.setText(String.format(Locale.US,
-                "Total OT: %s  •  OT Pay: %s  •  Sat Bonus: %s",
+                "Total OT: %s  •  OT Pay: %s  •  Holiday Bonus: %s",
                 OTCalculator.formatDuration(sumOtMin),
                 OTCalculator.formatMoney(sumOtPay),
                 OTCalculator.formatMoney(sumBonus)));

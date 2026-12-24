@@ -135,7 +135,7 @@ public class TodayFragment extends Fragment {
     private void performPunch(boolean isCheckIn) {
         long now = System.currentTimeMillis();
         String todayKey = OTCalculator.todayDateKey();
-        String status = OTCalculator.isPaidSaturday(todayKey)
+        String status = OTCalculator.isAutoHoliday(todayKey)
                 ? AttendanceRecord.STATUS_HOLIDAY
                 : AttendanceRecord.STATUS_PRESENT;
 
@@ -167,11 +167,11 @@ public class TodayFragment extends Fragment {
         String todayKey = OTCalculator.todayDateKey();
         tvTodayDate.setText(OTCalculator.formatDisplayDate(todayKey));
 
-        String satLabel = OTCalculator.getPaidSaturdayLabel(todayKey);
-        if (satLabel != null) {
+        String holLabel = OTCalculator.getHolidayLabel(todayKey);
+        if (holLabel != null || (todayRecord != null && AttendanceRecord.STATUS_HOLIDAY.equals(todayRecord.status))) {
             tvDayBadge.setText("Paid Holiday");
-            tvDayBadge.setBackgroundResource(R.drawable.bg_pill_purple);
-            tvDayBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_purple));
+            tvDayBadge.setBackgroundResource(R.drawable.bg_pill_amber);
+            tvDayBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_amber));
         } else {
             tvDayBadge.setText("Working Day");
             tvDayBadge.setBackgroundResource(R.drawable.bg_pill_blue);
@@ -244,7 +244,9 @@ public class TodayFragment extends Fragment {
             tvLiveOtBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_green));
             String otTimer = OTCalculator.formatDurationTimer(dr.otSeconds);
             if (dr.isPaidHoliday) {
-                tvLiveOtBadge.setText("SAT BONUS + OT " + otTimer + "  •  +" + OTCalculator.formatMoneyLive(dr.liveOtPay));
+                tvLiveOtBadge.setBackgroundResource(R.drawable.bg_pill_amber);
+                tvLiveOtBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_amber));
+                tvLiveOtBadge.setText("HOL +DAY + OT " + otTimer + "  •  +" + OTCalculator.formatMoneyLive(dr.liveOtPay));
             } else {
                 tvLiveOtBadge.setText("LIVE OT " + otTimer + "  •  +" + OTCalculator.formatMoneyLive(dr.liveOtPay));
             }

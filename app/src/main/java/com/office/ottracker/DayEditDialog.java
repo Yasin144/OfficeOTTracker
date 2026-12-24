@@ -67,6 +67,47 @@ public class DayEditDialog {
                 hasOut[0] ? "Check Out: " + OTCalculator.formatMinutesOfDay(outHour[0] * 60 + outMin[0]) : "Check Out: Not set (tap to set)");
         root.addView(btnOut);
 
+        final android.widget.CheckBox cbHoliday = new android.widget.CheckBox(context);
+        boolean isInitiallyHoliday = OTCalculator.isAutoHoliday(selectedDate[0])
+                || (existing != null && AttendanceRecord.STATUS_HOLIDAY.equals(existing.status));
+        cbHoliday.setText("Paid Holiday (+₹" + Math.round(settings.getPerDaySalary()) + " Extra Day + OT)");
+        cbHoliday.setTextColor(context.getColor(R.color.accent_amber));
+        cbHoliday.setChecked(isInitiallyHoliday);
+        cbHoliday.setPadding(0, 8, 0, 12);
+        root.addView(cbHoliday);
+
+        final TextView tvPreview = new TextView(context);
+        tvPreview.setTextColor(context.getColor(R.color.text_secondary));
+        tvPreview.setTextSize(12.5f);
+        tvPreview.setPadding(4, 0, 4, 8);
+        root.addView(tvPreview);
+
+        final Runnable updatePreview = () -> {
+            if (!hasOut[0]) {
+                tvPreview.setText("Set Check Out time to preview OT & extra pay.");
+                return;
+            }
+            long inMs = OTCalculator.buildMillisForDateAndTime(selectedDate[0], inHour[0], inMin[0]);
+            long outMs = OTCalculator.buildMillisForDateAndTime(selectedDate[0], outHour[0], outMin[0]);
+            if (outMs < inMs) outMs += 24L * 60L * 60L * 1000L;
+            String st = cbHoliday.isChecked() ? AttendanceRecord.STATUS_HOLIDAY : AttendanceRecord.STATUS_PRESENT;
+            AttendanceRecord tmp = new AttendanceRecord(selectedDate[0], inMs, outMs, st, "");
+            OTCalculator.DayResult dr = OTCalculator.calculateDay(tmp, settings, outMs);
+            if (cbHoliday.isChecked()) {
+                tvPreview.setText("Worked: " + OTCalculator.formatDuration(dr.workedMinutes)
+                        + "  •  OT: " + OTCalculator.formatDuration(dr.otMinutes)
+                        + "\nExtra Day: " + OTCalculator.formatMoney(dr.holidayBonusPay)
+                        + "  +  OT Pay: " + OTCalculator.formatMoney(dr.otPay));
+            } else {
+                tvPreview.setText("Worked: " + OTCalculator.formatDuration(dr.workedMinutes)
+                        + "  •  OT: " + OTCalculator.formatDuration(dr.otMinutes)
+                        + "  •  OT Pay: " + OTCalculator.formatMoney(dr.otPay));
+            }
+        };
+        updatePreview.run();
+
+        cbHoliday.setOnCheckedChangeListener((b, checked) -> updatePreview.run());
+
         btnDate.setOnClickListener(v -> {
             Calendar c = OTCalculator.parseDate(selectedDate[0]);
             new DatePickerDialog(context, (view, y, m, d) -> {
@@ -74,6 +115,8 @@ public class DayEditDialog {
                 nc.set(y, m, d);
                 selectedDate[0] = OTCalculator.formatDateKey(nc);
                 btnDate.setText("Date: " + OTCalculator.formatDisplayDate(selectedDate[0]));
+                cbHoliday.setChecked(OTCalculator.isAutoHoliday(selectedDate[0]));
+                updatePreview.run();
             }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
         });
 
@@ -81,6 +124,7 @@ public class DayEditDialog {
             inHour[0] = h;
             inMin[0] = m;
             btnIn.setText("Check In: " + OTCalculator.formatMinutesOfDay(h * 60 + m));
+            updatePreview.run();
         }, inHour[0], inMin[0], false).show());
 
         btnOut.setOnClickListener(v -> new TimePickerDialog(context, (view, h, m) -> {
@@ -88,6 +132,7 @@ public class DayEditDialog {
             outMin[0] = m;
             hasOut[0] = true;
             btnOut.setText("Check Out: " + OTCalculator.formatMinutesOfDay(h * 60 + m));
+            updatePreview.run();
         }, outHour[0], outMin[0], false).show());
 
         AlertDialog.Builder builder = new AlertDialog.Builder(context)
@@ -99,7 +144,7 @@ public class DayEditDialog {
                         // Overnight shift support: add 1 day
                         outMs += 24L * 60L * 60L * 1000L;
                     }
-                    String status = OTCalculator.isPaidSaturday(selectedDate[0])
+                    String status = (cbHoliday.isChecked() || OTCalculator.isAutoHoliday(selectedDate[0]))
                             ? AttendanceRecord.STATUS_HOLIDAY
                             : AttendanceRecord.STATUS_PRESENT;
                     AttendanceRecord r = new AttendanceRecord(selectedDate[0], inMs, outMs, status, "");

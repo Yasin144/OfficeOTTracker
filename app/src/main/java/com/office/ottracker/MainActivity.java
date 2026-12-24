@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
     private void showWhatsNewIfUpdated() {
         android.content.SharedPreferences sp = getSharedPreferences("office_ot_meta", MODE_PRIVATE);
         int seenVer = sp.getInt("seen_whats_new_ver", 0);
-        int curVer = 8;
+        int curVer = 9;
         if (seenVer < curVer) {
             sp.edit().putInt("seen_whats_new_ver", curVer).apply();
             showWhatsNewDialog(this);
@@ -114,11 +114,10 @@ public class MainActivity extends AppCompatActivity {
 
     public static void showWhatsNewDialog(android.content.Context ctx) {
         new android.app.AlertDialog.Builder(ctx)
-                .setTitle("What's New in v1.7")
-                .setMessage("• Fixed OT Rate ₹104.125/hr: Day salary stays ₹833.33/day, and when OT starts it calculates at ₹104.125 per hour (editable anytime in Settings)!\n\n"
-                        + "• Live OT Money Ticker (v1.6): Watch your OT timer (HH:MM:SS) and OT earnings tick up live every single second.\n\n"
-                        + "• Smart Sunday Calendar Display (v1.5): Shows worked hours under 08:30 (blue), and OT timing once over 08:30 (green).\n\n"
-                        + "• Permanent GitHub OTA Auto-Update (v1.4) + Local Backup (v1.3).")
+                .setTitle("What's New in v1.8")
+                .setMessage("• Dec 25 & Custom Holidays (Extra Day + OT): Dec 25 (Christmas) is auto-marked as a Paid Holiday, and any day can now be toggled as a Paid Holiday in the Edit Day dialog with live OT & extra-pay preview!\n\n"
+                        + "• Gold ★ Highlight on Calendar: Worked holidays (2nd/4th Sat, Dec 25, or custom holidays) now shine in bright Gold/Amber with ★ HH:MM so you instantly see Extra Day (+₹833.33) + OT!\n\n"
+                        + "• Fixed OT Rate ₹104.125/hr (v1.7) + Live per-second OT money ticker (v1.6) + Sunday hours rule (v1.5) + GitHub OTA (v1.4).")
                 .setPositiveButton("Got It", null)
                 .show();
     }

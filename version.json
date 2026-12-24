@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "apkUrl": "https://github.com/Yasin144/OfficeOTTracker/releases/latest/download/OfficeOTTracker.apk",
-  "releaseNotes": "Day salary stays ₹833.33/day and OT hourly rate is now ₹104.125/hr (editable in Settings). Live per-second OT money ticker updates at ₹104.125/hr."
+  "releaseNotes": "Dec 25 (Christmas) & custom Paid Holiday toggle with live OT preview. Worked holidays highlight in Gold ★ (Extra Day +₹833.33 + OT @ ₹104.125/hr)."
 }

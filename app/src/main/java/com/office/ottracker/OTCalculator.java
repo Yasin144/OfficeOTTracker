@@ -142,12 +142,29 @@ public class OTCalculator {
         return getPaidSaturdayLabel(dateKey) != null;
     }
 
+    public static String getFixedHolidayLabel(String dateKey) {
+        if (dateKey != null && dateKey.endsWith("-12-25")) {
+            return "Christmas (Paid Holiday)";
+        }
+        return null;
+    }
+
+    public static String getHolidayLabel(String dateKey) {
+        String fixed = getFixedHolidayLabel(dateKey);
+        if (fixed != null) return fixed;
+        return getPaidSaturdayLabel(dateKey);
+    }
+
+    public static boolean isAutoHoliday(String dateKey) {
+        return getHolidayLabel(dateKey) != null;
+    }
+
     public static DayResult calculateDay(AttendanceRecord record, SettingsManager settings, long nowMillis) {
         DayResult res = new DayResult();
         String dateKey = record != null ? record.date : todayDateKey();
-        String satLabel = getPaidSaturdayLabel(dateKey);
-        res.isPaidHoliday = satLabel != null || (record != null && AttendanceRecord.STATUS_HOLIDAY.equals(record.status));
-        res.holidayReason = satLabel != null ? satLabel : (res.isPaidHoliday ? "Paid Holiday" : "");
+        String autoHolLabel = getHolidayLabel(dateKey);
+        res.isPaidHoliday = autoHolLabel != null || (record != null && AttendanceRecord.STATUS_HOLIDAY.equals(record.status));
+        res.holidayReason = autoHolLabel != null ? autoHolLabel : (res.isPaidHoliday ? "Paid Holiday" : "");
 
         if (res.isPaidHoliday) {
             res.daySalary = settings.getPerDaySalary();
@@ -234,6 +251,18 @@ public class OTCalculator {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
         return cal.getTimeInMillis();
+    }
+
+    public static String[] getAutoHolidaysInMonth(String monthKey) {
+        java.util.List<String> list = new java.util.ArrayList<>();
+        for (String s : getPaidSaturdaysInMonth(monthKey)) {
+            list.add(s);
+        }
+        if (monthKey != null && monthKey.endsWith("-12")) {
+            String xmas = monthKey + "-25";
+            if (!list.contains(xmas)) list.add(xmas);
+        }
+        return list.toArray(new String[0]);
     }
 
     public static String[] getPaidSaturdaysInMonth(String monthKey) {
